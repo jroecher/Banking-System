@@ -1,10 +1,10 @@
 package bank.core;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.stream.IntStream;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 // Test cases for each of the functions used, including the BankAutomated functions and setters and getters.
 public class TestCase {
@@ -29,11 +29,11 @@ public class TestCase {
 
         // Test 1
         // Check if the account is loaded correctly, correct amount is 0
-        assertEquals(BA.customerAccounts.size(), 1);
+        assertEquals(1, BA.customerAccounts.size());
 
         // Test 2
         // Check if the account is loaded correctly, correct amount is 0
-        assertNotEquals(BA.customerAccounts.size(), 2);
+        assertNotEquals(2, BA.customerAccounts.size());
 
         BankAutomated BA_test_two = new BankAutomated(false);
 
@@ -69,7 +69,7 @@ public class TestCase {
 
         // Test 3
         // Check if the account is loaded correctly, correct amount is 0
-        assertEquals(BA.customerAccounts.size(), 1_000_000);
+        assertEquals(1_000_000, BA.customerAccounts.size());
 
         JOptionPane.showMessageDialog(null, "Test cases passed", "Save/Load test", JOptionPane.INFORMATION_MESSAGE);
 
@@ -119,7 +119,7 @@ public class TestCase {
         startTime = System.currentTimeMillis();
 
         dummy = BA.loginAccount("12312@gmail.com", "Hello@World1");
-        assertNotEquals(dummy, null);
+        assertNotNull(dummy);
 
         endTime = System.currentTimeMillis();
         //noinspection IntegerDivisionInFloatingPointContext
@@ -148,7 +148,7 @@ public class TestCase {
         dummy = BA.createAccount("test", "dummy", "416-792-1234", "test street",
                 "Male", "01/01/1990", "test@gmail.com", "Hello@World1",
                 "4417123456789113", "01/01/2027", "555");
-        assertNotEquals(dummy, null);
+        assertNotNull(dummy);
 
         // Test case 2: Invalid email
         dummy = BA.createAccount("test", "dummy", "416-792-1234", "test street",
@@ -192,7 +192,7 @@ public class TestCase {
                 "4417123456789113", "01/01/2027", "555");
 
         dummy = BA.loginAccount("test@gmail.com", "Hello@World1");
-        assertNotEquals(dummy, null);
+        assertNotNull(dummy);
 
         // Test case 2: Invalid email
         dummy = BA.loginAccount("test@gcxvcxvmail.com", "password");
@@ -237,16 +237,16 @@ public class TestCase {
         assert(cust.getSavings() == 10000.0);
         
         // Check if the transaction was added to the history
-        assertEquals(cust.getSavingsHist().size(), 1);
+        assertEquals(1, cust.getSavingsHist().size());
 
         Transaction temp = cust.getSavingsHist().get(0);
         int amount = (int) (temp.getAmount() * 1);
 
         // Check if the transaction amount is correct
-        assertEquals(amount, 5000);
+        assertEquals(5000, amount);
         
         // Check if the transaction was added to the history
-        assertEquals(cust.getChequingHist().size(), 1);
+        assertEquals(1, cust.getChequingHist().size());
 
         // Test 2
         cust.setChequing(10000.0);
@@ -259,14 +259,14 @@ public class TestCase {
         assert(cust.getSavings() == 0);
 
         // Check if the transaction was added to the history
-        assertEquals(cust.getSavingsHist().size(), 2);
+        assertEquals(2, cust.getSavingsHist().size());
 
         temp = cust.getChequingHist().get(0);
         amount = (int) (temp.getAmount() * 1);
 
         // Check if the transaction amount is correct
-        assertEquals(amount, 5000);
-        assertEquals(cust.getChequingHist().size(), 2);
+        assertEquals(5000, amount);
+        assertEquals(2, cust.getChequingHist().size());
 
         // Test 3
         cust.setChequing(10000.0);
@@ -277,8 +277,8 @@ public class TestCase {
         assert(cust.getSavings() == 5000);
 
         // Check if the transaction was added to the history
-        assertEquals(cust.getSavingsHist().size(), 2);
-        assertEquals(cust.getChequingHist().size(), 2);
+        assertEquals(2, cust.getSavingsHist().size());
+        assertEquals(2, cust.getChequingHist().size());
 
         // Test 4
         cust.setChequing(10000.0);
@@ -289,8 +289,8 @@ public class TestCase {
         assert(cust.getSavings() == 5000);
 
         // Check if the transaction was added to the history
-        assertEquals(cust.getSavingsHist().size(), 2);
-        assertEquals(cust.getChequingHist().size(), 2);
+        assertEquals(2, cust.getSavingsHist().size());
+        assertEquals(2, cust.getChequingHist().size());
 
         long endTime = System.currentTimeMillis();
         long timePassedSeconds = (endTime - startTime)/1000;
@@ -327,36 +327,36 @@ public class TestCase {
         jane.setChequing(10000);
 
         // John to Jane
-        assertEquals(BA.etransfer(999, "janedoe@example.com", john, "Chequing"), 0);
+        assertEquals(0, BA.etransfer(999, "janedoe@example.com", john, "Chequing"));
 
         // Check if the transaction amount is correct
         assert(john.getChequing() == 10000 - 999);
         assert(jane.getChequing() == 10000 + 999);
 
         // Check if the transaction was added to the history
-        assertEquals(john.getChequingHist().size(), 1);
-        assertEquals(jane.getChequingHist().size(), 1);
+        assertEquals(1, john.getChequingHist().size());
+        assertEquals(1, jane.getChequingHist().size());
 
         john.setChequing(10000);
         jane.setChequing(10000);
 
         // Jane to John
-        assertEquals(BA.etransfer(999, "johndoe@example.com", jane, "Chequing"), 0);
+        assertEquals(0, BA.etransfer(999, "johndoe@example.com", jane, "Chequing"));
 
         // Check if the transaction amount is correct
         assert(john.getChequing() == 10000 + 999);
         assert(jane.getChequing() == 10000 - 999);
 
         // Check if the transaction was added to the history
-        assertEquals(john.getChequingHist().size(), 2);
-        assertEquals(jane.getChequingHist().size(), 2);
+        assertEquals(2, john.getChequingHist().size());
+        assertEquals(2, jane.getChequingHist().size());
 
         // Test 1
         john.setChequing(10000);
         jane.setChequing(10000);
 
         // Amount > limit so no Transfer
-        assertEquals(BA.etransfer(5000, "janedoe@example.com", john, "Chequing"), 4);
+        assertEquals(4, BA.etransfer(5000, "janedoe@example.com", john, "Chequing"));
 
         // Check if the transaction amount is correct
         assert(john.getChequing() == 10000);
@@ -367,7 +367,7 @@ public class TestCase {
         jane.setChequing(10000);
 
         // Amount > limit so no Transfer
-        assertEquals(BA.etransfer(5000, "johndoe@example.com", jane, "Chequing"), 4);
+        assertEquals(4, BA.etransfer(5000, "johndoe@example.com", jane, "Chequing"));
         assert(jane.getChequing() == 10000);
         assert(john.getChequing() == 10000);
 
@@ -376,18 +376,18 @@ public class TestCase {
         jane.setChequing(10000);
 
         // Invalid Email address (returns code 1)
-        assertEquals(BA.etransfer(500, "johnDoe", jane, "Chequing"), 1);
+        assertEquals(1, BA.etransfer(500, "johnDoe", jane, "Chequing"));
         assert(john.getChequing() == 10000);
         assert(jane.getChequing() == 10000);
 
 
         // Transfer amount above limit, returns error code 4
-        assertEquals(BA.etransfer(10001, "johndoe@example.com", jane, "Chequing"), 4);
+        assertEquals(4, BA.etransfer(10001, "johndoe@example.com", jane, "Chequing"));
         assert(john.getChequing() == 10000);
         assert(jane.getChequing() == 10000);
 
         // Email not found (returns code 3) and does an external transaction
-        assertEquals(BA.etransfer(500, "test@example.com", jane, "Chequing"), 3);
+        assertEquals(3, BA.etransfer(500, "test@example.com", jane, "Chequing"));
         assert(john.getChequing() == 10000);
         assert(jane.getChequing() == 9500);
 
@@ -428,47 +428,47 @@ public class TestCase {
         jane.setChequing(10000);
 
         // Check if transfer is successful
-        assertEquals(BA.bankTransfer(5000, "12345", john, "Chequing"), 0);
+        assertEquals(0, BA.bankTransfer(5000, "12345", john, "Chequing"));
 
         // Check if the transaction amount is correct
         assert(john.getChequing() == 5000);
         assert(jane.getChequing() == 15000);
 
         // Check if the transaction was added to the history
-        assertEquals(john.getChequingHist().size(), 1);
-        assertEquals(jane.getChequingHist().size(), 1);
+        assertEquals(1, john.getChequingHist().size());
+        assertEquals(1, jane.getChequingHist().size());
 
         // Test 2
         john.setChequing(10000);
         jane.setChequing(10000);
 
         // Check if transfer is successful
-        assertEquals(BA.bankTransfer(5000, "54321", jane, "Chequing"), 0);
+        assertEquals(0, BA.bankTransfer(5000, "54321", jane, "Chequing"));
 
         // Check if the transaction amount is correct
         assert(jane.getChequing() == 5000);
         assert(john.getChequing() == 15000);
 
         // Check if the transaction was added to the history
-        assertEquals(john.getChequingHist().size(), 2);
-        assertEquals(jane.getChequingHist().size(), 2);
+        assertEquals(2, john.getChequingHist().size());
+        assertEquals(2, jane.getChequingHist().size());
 
         // Error code tests
         john.setChequing(10000);
         jane.setChequing(10000);
 
         // Invalid bank number address (returns code 1)
-        assertEquals(BA.bankTransfer(500, "123456789", jane, "Chequing"), 1);
+        assertEquals(1, BA.bankTransfer(500, "123456789", jane, "Chequing"));
         assert(john.getChequing() == 10000);
         assert(jane.getChequing() == 10000);
 
         // Insufficient funds (returns code 2)
-        assertEquals(BA.bankTransfer(10001, "54321", jane, "Chequing"), 2);
+        assertEquals(2, BA.bankTransfer(10001, "54321", jane, "Chequing"));
         assert(john.getChequing() == 10000);
         assert(jane.getChequing() == 10000);
 
         // Email not found (returns code 3), and transfers money to external account
-        assertEquals(BA.bankTransfer(500, "98765", jane, "Chequing"), 3);
+        assertEquals(3, BA.bankTransfer(500, "98765", jane, "Chequing"));
         assert(john.getChequing() == 10000);
         assert(jane.getChequing() == 9500);
 
@@ -994,12 +994,12 @@ public class TestCase {
 
         // Test setter and getters for reports
         Report reportTest = new Report(dummy, admin, "test");
-        assertEquals(reportTest.getAdmin(), admin);
+        assertEquals(admin, reportTest.getAdmin());
         
         AD a = new AD("Mojo", "Jojo", "abc@tmu.ca", "6471112222", 0);
         
         reportTest.setAdmin(a);
-        assertEquals(reportTest.getAdmin(), a);
+        assertEquals(a, reportTest.getAdmin());
         
 
         assertEquals("Jane", reportTest.getCustomer().getFirstName());
@@ -1090,10 +1090,10 @@ public class TestCase {
         tcus.setRequireDataCollection(true);
         tcus.setSensitiveDataCollection(true);
         tcus.setKeyLogger(true);
-        assertEquals(tcus.getReportReplies(), 2);
-        assertEquals(tcus.getRequestReplies(), 4);
-        assertEquals(tcus.getNewsletterSubscription(), 6);
-        assertEquals(tcus.getBigPayment(), 8);
+        assertEquals(2, tcus.getReportReplies());
+        assertEquals(4, tcus.getRequestReplies());
+        assertEquals(6, tcus.getNewsletterSubscription());
+        assertEquals(8, tcus.getBigPayment());
         assertTrue(tcus.getRequireDataCollection());
         assertTrue(tcus.getSensitiveDataCollection());
         assertTrue(tcus.getKeyLogger());
@@ -1115,13 +1115,13 @@ public class TestCase {
         Report report = BA.makeReport(dummy, "test");
 
         // Test request method
-        assertEquals(dummy.getReportSus().size(), 1);
+        assertEquals(1, dummy.getReportSus().size());
 
         // See if total reports are equal to 1
-        assertEquals(report.getAdmin().getCustomerReports().size(), 1);
+        assertEquals(1, report.getAdmin().getCustomerReports().size());
 
         // See if total reports are not equal to 2
-        assertNotEquals(dummy.getReportSus().size(), 2);
+        assertNotEquals(2, dummy.getReportSus().size());
 
         JOptionPane.showMessageDialog(null, "Test cases passed", "testRequest", JOptionPane.INFORMATION_MESSAGE);
 

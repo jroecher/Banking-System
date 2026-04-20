@@ -22,7 +22,7 @@ public class BankAutomated
     ArrayList<MT> maintenanceTeam = new ArrayList<>();
     ArrayList<CSR> customerService = new ArrayList<>();
     
-    private ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+    private ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
     /**
      * Constructor for BankAutomated to be used for the TestCase (for the JUnit test cases)
@@ -213,7 +213,7 @@ public class BankAutomated
         if (email.contains("@"))
         {
             String username = email.substring(0, email.indexOf('@'));
-            if (username.equals(""))
+            if (username.isEmpty())
             {
                 return false;
             }
@@ -377,21 +377,12 @@ public class BankAutomated
             return false;
         }
 
-        switch(month) {
-            case "02":
-                if (numYear % 4 == 0 && (numYear % 100 != 0 || numYear % 400 == 0)) {
-                    return numDay <= 29;
-                } else {
-                    return numDay <= 28;
-                }
-            case "04":
-            case "06":
-            case "09":
-            case "11":
-                return numDay <= 30;
-            default:
-                return numDay <= 31;
-        }
+        return switch (month) {
+            case "02" -> (numYear % 4 == 0 && (numYear % 100 != 0 || numYear % 400 == 0))
+                ? numDay <= 29 : numDay <= 28;
+            case "04", "06", "09", "11" -> numDay <= 30;
+            default -> numDay <= 31;
+        };
     }
 
     /**
@@ -544,33 +535,33 @@ public class BankAutomated
      */
     public void makeRequest(CA customer, String type, String str) {
 
-        Request request;
-
         Random rand = new Random();
-        int randIndex;
 
-        switch(type){
-            case "1": // Maintenance
-                randIndex = rand.nextInt(maintenanceTeam.size()-1);
+        Request request = switch (type) {
+            case "1" -> { // Maintenance
+                int randIndex = rand.nextInt(maintenanceTeam.size() - 1);
                 MT maintenance = maintenanceTeam.get(randIndex);
-                request = new Request(type, maintenance, str);
-                maintenance.addSysRequest(request);
-                break;
-            case "2": // Technical
-                randIndex = rand.nextInt(admins.size()-1);
+                Request r = new Request(type, maintenance, str);
+                maintenance.addSysRequest(r);
+                yield r;
+            }
+            case "2" -> { // Technical
+                int randIndex = rand.nextInt(admins.size() - 1);
                 AD admin = admins.get(randIndex);
-                request = new Request(type, admin, str);
-                admin.addMeetingRequests(request);
-                break;
-            case "3": // Customer Service
-                randIndex = rand.nextInt(customerService.size()-1);
+                Request r = new Request(type, admin, str);
+                admin.addMeetingRequests(r);
+                yield r;
+            }
+            case "3" -> { // Customer Service
+                int randIndex = rand.nextInt(customerService.size() - 1);
                 CSR csr = customerService.get(randIndex);
-                request = new Request(type, csr, str);
-                csr.addRequest(request);
-                break;
-            default:
-                return;
-        }
+                Request r = new Request(type, csr, str);
+                csr.addRequest(r);
+                yield r;
+            }
+            default -> { yield null; }
+        };
+        if (request == null) return;
 
         customer.addRequests(request);
 
